@@ -1,0 +1,35 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for role/docker
+
+- name: System Update
+  apt:
+    name: "*"
+    state: latest
+
+- name: Docker Installation
+  apt:
+    name: docker.io
+    state: latest
+
+- name: Add Users to Docker Group # sudo usermod -aG docker ubuntu
+  user:
+    name: "{{ item }}"
+    groups: docker
+  loop: "{{ docker_users }}"
+
+- name: Docker Restart
+  service:
+    name: docker
+    state: restarted
+
+- name: Register Docker Version
+  command: docker --version
+  register: docker_version
+
+- name: Print Docker Version
+  debug:
+    msg: "{{ docker_version }}"
+
+- name: Show Running containers
+  command: docker ps

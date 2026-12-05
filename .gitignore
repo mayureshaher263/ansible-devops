@@ -1,0 +1,10 @@
+.ansible
+.bash_history
+.cache
+.bash_logout
+.bashsrc.ansible
+.bash_history
+.cache
+.bash_logout
+.bashsrc
+ansible-master-key
